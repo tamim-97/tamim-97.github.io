@@ -56,10 +56,12 @@ nav a:hover::after,nav a[aria-current]::after{transform:none}
 /* home hero */
 .hero{padding-top:clamp(28px,4vw,56px);overflow:clip}
 .hero>.in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.roll{display:grid;overflow:clip;color:var(--cyan);padding-bottom:.18em;margin-bottom:-.1em}
-.roll>span{grid-area:1/1;transform:translateY(115%);opacity:0;transition:transform .6s var(--ease),opacity .3s}
-.roll>.on{transform:none;opacity:1}
-.roll>.off{transform:translateY(-115%)}
+/* each word is wiped away and written in its own place, so it never crosses the white line above */
+.roll{display:grid;color:var(--cyan);margin-top:.2em;--start:inset(-.3em -.1em -.4em 100%);--end:inset(-.3em 100% -.4em -.1em)}
+[dir=ltr] .roll{--start:inset(-.3em 100% -.4em -.1em);--end:inset(-.3em -.1em -.4em 100%)}
+.roll>span{grid-area:1/1;clip-path:var(--start);visibility:hidden}
+.roll>.on{clip-path:inset(-.3em -.1em -.4em -.1em);visibility:visible;transition:clip-path .55s .3s var(--ease)}
+.roll>.off{clip-path:var(--end);visibility:visible;transition:clip-path .3s ease-in}
 .stage{position:relative;direction:ltr;aspect-ratio:1/.94;perspective:900px}
 .stage svg.logo{position:absolute;inset:9% 9%;width:82%;height:82%;overflow:visible;transform:rotateX(calc(var(--py,0)*-9deg)) rotateY(calc(var(--px,0)*12deg));transition:transform .25s ease-out}
 .logo .l{animation:fromL .9s var(--ease) both}
